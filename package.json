@@ -4,7 +4,17 @@
   "description": "Testing",
   "main": "index.js",
   "scripts": {
-    "test": "jest"
+    "test": "jest --coverage"
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/.internal/**"
+    ],
+    "coveragePathIgnorePatterns": [
+      "/node_modules/",
+      "/src/.internal/"
+    ]
   },
   "repository": {
     "type": "git",
@@ -19,5 +29,10 @@
   "dependencies": {
     "coveralls": "^3.1.1",
     "jest": "^30.5.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.5",
+    "@babel/preset-env": "^8.1.5",
+    "babel-jest": "^30.5.2"
   }
 }
